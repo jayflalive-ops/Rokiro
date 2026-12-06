@@ -1,39 +1,79 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ROKIRO</title>
 <style>
-body{background:#101426;color:white;font-family:Arial;text-align:center;padding:20px}
-h1{color:#a78bfa;font-size:38px}
-.card{background:#202b45;padding:20px;border-radius:18px;margin:20px 0}
-button{background:#8b5cf6;color:white;border:0;padding:15px;border-radius:12px;font-weight:bold}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101326;font-family:Arial,sans-serif;color:white}
+#game{position:fixed;inset:0}canvas{display:block}
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}
+.pill{background:#171a2dcc;border:1px solid #8d75ff88;border-radius:14px;padding:9px 12px;font-weight:bold;text-shadow:0 1px 2px #000}
+#help{position:fixed;left:50%;top:65px;transform:translateX(-50%);background:#171a2dcc;border-radius:12px;padding:8px 12px;font-size:12px;text-align:center;white-space:nowrap}
+#stick{position:fixed;left:22px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff66;touch-action:none}
+#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#a58cffdd;left:34px;top:34px;border:2px solid white}
+#jump{position:fixed;right:25px;bottom:38px;width:82px;height:82px;border-radius:50%;border:2px solid white;background:#8a63ffdd;color:white;font-size:16px;font-weight:bold}
+#toast{position:fixed;left:50%;bottom:165px;transform:translateX(-50%);background:#171a2dee;padding:10px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#shop{position:fixed;right:12px;top:64px;background:#171a2dcc;border:1px solid #8d75ff88;padding:9px 12px;border-radius:12px;font-weight:bold}
+#shopPanel{display:none;position:fixed;inset:15% 8%;background:#171a2df5;border:2px solid #8d75ff;border-radius:18px;padding:18px;text-align:center}
+#shopPanel button{margin:7px;padding:10px 14px;border:0;border-radius:10px;background:#8a63ff;color:white;font-weight:bold}
 </style>
 </head>
 <body>
-<h1>ROKIRO</h1>
-<p>Rewards & Avatar Shop</p>
-<div class="card">
-<h2>⭐ Demo Points</h2>
-<h1 id="points">0</h1>
-<button onclick="add()">Claim Daily Reward</button>
-</div>
-<div class="card">
-<h2>🛍️ Avatar Shop</h2>
-<p>🧢 Cool Cap</p>
-<p>👕 Street Shirt</p>
-<p>🕶️ Neon Shades</p>
-<p>👟 Speed Shoes</p>
-</div>
-<p>Demo points are not real Robux.</p>
+<div id="game"></div>
+<div id="top"><div class="pill">◆ ROKIRO</div><div class="pill">Coins: <span id="coins">0</span></div></div>
+<div id="help">Explore the island • Collect glowing coins</div>
+<button id="shop">AVATAR SHOP</button>
+<div id="stick"><div id="nub"></div></div><button id="jump">JUMP</button>
+<div id="toast">Coin collected!</div>
+<div id="shopPanel"><h2>Avatar Shop</h2><p>Choose a demo avatar color</p><button data-color="0x9b72ff">PURPLE</button><button data-color="0xff5b85">PINK</button><button data-color="0x36c9b0">MINT</button><p><button id="closeShop">CLOSE</button></p><small>Demo customization — no Robux or real purchases.</small></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-let points=Number(localStorage.getItem('points')||0);
-document.getElementById('points').innerText=points;
-function add(){
-points+=10;
-localStorage.setItem('points',points);
-document.getElementById('points').innerText=points;
-}
+(()=> {
+const host=document.getElementById('game');
+if(!window.THREE){host.innerHTML='<div style="padding:30px">3D engine could not load. Connect to the internet and reopen ROKIRO.</div>';return;}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd8ff);scene.fog=new THREE.Fog(0x9bd8ff,28,85);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6c805a,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-8,16,10);sun.castShadow=true;scene.add(sun);
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x55b96b));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x328dbd));water.rotation.x=-Math.PI/2;water.position.y=-.18;scene.add(water);
+const box=(w,h,d,c,x,y,z)=>{let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
+// colorful blocky island decorations
+for(let i=0;i<24;i++){let a=i*Math.PI*2/24,r=18+(i%3)*3,x=Math.cos(a)*r,z=Math.sin(a)*r;box(2,2+((i%4)*.7),2,[0x8c6b50,0x6a9b54,0x9873bd][i%3],x,1,z);box(2.5,.35,2.5,0x4d9d4e,x,2.2+((i%4)*.7),z);}
+for(let i=0;i<14;i++){let x=(Math.random()-.5)*34,z=(Math.random()-.5)*34;if(Math.hypot(x,z)<7)continue;let trunk=box(.45,2,.45,0x80512d,x,1,z);let top=new THREE.Mesh(new THREE.ConeGeometry(1.5,3,6),mat(0x228b55));top.position.set(x,3,z);top.castShadow=true;scene.add(top);}
+const avatar=new THREE.Group();scene.add(avatar);
+const body=box(1,1.2,.55,0x8f6bff,0,.95,0);body.position.set(0,.95,0);avatar.add(body);
+const head=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),mat(0xffd2a6));head.position.y=1.95;head.castShadow=true;avatar.add(head);
+const leg1=box(.38,.8,.4,0x34466f,-.27,.4,0),leg2=box(.38,.8,.4,0x34466f,.27,.4,0);avatar.add(leg1,leg2);
+const arm1=box(.3,.9,.35,0xffd2a6,-.68,1,0),arm2=box(.3,.9,.35,0xffd2a6,.68,1,0);avatar.add(arm1,arm2);
+avatar.position.set(0,0,0);
+let coins=0;const coinMeshes=[];
+for(let i=0;i<18;i++){let a=i*2.4,r=6+(i%5)*2;let c=new THREE.Mesh(new THREE.TorusGeometry(.42,.14,8,16),new THREE.MeshStandardMaterial({color:0xffd633,emissive:0x805000,metalness:.6}));c.position.set(Math.cos(a)*r,1.1,Math.sin(a)*r);c.rotation.x=Math.PI/2;scene.add(c);coinMeshes.push(c);}
+let moveX=0,moveY=0,velY=0,onGround=true;
+const stick=document.getElementById('stick'),nub=document.getElementById('nub');let active=false;
+function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=42;if(len>max){dx=dx/len*max;dy=dy/len*max;}moveX=dx/max;moveY=dy/max;nub.style.left=(34+dx)+'px';nub.style.top=(34+dy)+'px';}
+stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);setStick(e);});
+stick.addEventListener('pointermove',e=>{if(active)setStick(e);});
+function release(){active=false;moveX=moveY=0;nub.style.left='34px';nub.style.top='34px';}
+stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
+document.getElementById('jump').addEventListener('pointerdown',()=>{if(onGround){velY=7;onGround=false;}});
+function showToast(){let t=document.getElementById('toast');t.style.opacity=1;setTimeout(()=>t.style.opacity=0,900);}
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{body.material.color.set(parseInt(b.dataset.color));document.getElementById('shopPanel').style.display='none';});
+document.getElementById('shop').onclick=()=>document.getElementById('shopPanel').style.display='block';
+document.getElementById('closeShop').onclick=()=>document.getElementById('shopPanel').style.display='none';
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);let dt=Math.min((now-last)/1000,.04);last=now;
+let forward=new THREE.Vector3(-moveX,0,-moveY);if(forward.length()>1)forward.normalize();avatar.position.x+=forward.x*7*dt;avatar.position.z+=forward.z*7*dt;
+if(forward.length()>.05)avatar.rotation.y=Math.atan2(forward.x,forward.z);
+velY-=18*dt;avatar.position.y+=velY*dt;if(avatar.position.y<=0){avatar.position.y=0;velY=0;onGround=true;}
+coinMeshes.forEach((c,i)=>{c.rotation.z+=dt*1.8;c.position.y=1.1+Math.sin(now*.002+i)*.12;if(c.visible&&c.position.distanceTo(new THREE.Vector3(avatar.position.x,avatar.position.y+1,avatar.position.z))<1.35){c.visible=false;coins++;document.getElementById('coins').textContent=coins;showToast();}});
+camera.position.lerp(new THREE.Vector3(avatar.position.x,avatar.position.y+5,avatar.position.z+9),.08);camera.lookAt(avatar.position.x,avatar.position.y+1,avatar.position.z);
+renderer.render(scene,camera);}
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+})();
 </script>
-</body>
-</html>
+</body></html>
