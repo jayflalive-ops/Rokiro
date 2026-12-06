@@ -1,79 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>ROKIRO</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101326;font-family:Arial,sans-serif;color:white}
-#game{position:fixed;inset:0}canvas{display:block}
-#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}
-.pill{background:#171a2dcc;border:1px solid #8d75ff88;border-radius:14px;padding:9px 12px;font-weight:bold;text-shadow:0 1px 2px #000}
-#help{position:fixed;left:50%;top:65px;transform:translateX(-50%);background:#171a2dcc;border-radius:12px;padding:8px 12px;font-size:12px;text-align:center;white-space:nowrap}
-#stick{position:fixed;left:22px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff66;touch-action:none}
-#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#a58cffdd;left:34px;top:34px;border:2px solid white}
-#jump{position:fixed;right:25px;bottom:38px;width:82px;height:82px;border-radius:50%;border:2px solid white;background:#8a63ffdd;color:white;font-size:16px;font-weight:bold}
-#toast{position:fixed;left:50%;bottom:165px;transform:translateX(-50%);background:#171a2dee;padding:10px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
-#shop{position:fixed;right:12px;top:64px;background:#171a2dcc;border:1px solid #8d75ff88;padding:9px 12px;border-radius:12px;font-weight:bold}
-#shopPanel{display:none;position:fixed;inset:15% 8%;background:#171a2df5;border:2px solid #8d75ff;border-radius:18px;padding:18px;text-align:center}
-#shopPanel button{margin:7px;padding:10px 14px;border:0;border-radius:10px;background:#8a63ff;color:white;font-weight:bold}
+:root{--bg:#10101d;--panel:#1b1b2e;--panel2:#252541;--purple:#7657ff;--text:#fff;--muted:#aaa9c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#171729ee;backdrop-filter:blur(10px);border-bottom:1px solid #30304b;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:22px;letter-spacing:1.5px}.brand span{color:#a38fff}
+.profile{border:1px solid #454565;background:#252541;color:white;border-radius:22px;padding:9px 12px;font-size:13px}
+main{max-width:900px;margin:auto;padding:16px 14px 92px}
+.welcome{padding:19px;border-radius:19px;background:linear-gradient(125deg,#5434c8,#29205e 62%,#20203c);position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:150px;height:150px;border:22px solid #ffffff18;border-radius:35px;right:-35px;top:-30px;transform:rotate(25deg)}
+.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{margin:0;color:#e0dcff;font-size:13px;max-width:240px;line-height:1.4}
+.primary{margin-top:15px;background:white;color:#332078;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.section-head h2{font-size:18px;margin:0}.small{color:#aaa9c4;font-size:12px}
+.avatar-box{display:flex;align-items:center;gap:15px;background:var(--panel);border:1px solid #34344e;border-radius:17px;padding:13px}
+.avatar{width:86px;height:95px;position:relative;flex:none}
+.head{position:absolute;top:4px;left:27px;width:34px;height:32px;background:#e8b88e;border-radius:8px}
+.hair{position:absolute;top:0;left:25px;width:38px;height:13px;background:#34231f;border-radius:9px 9px 2px 2px}
+.body{position:absolute;top:39px;left:23px;width:42px;height:34px;background:#7657ff;border-radius:6px}
+.arm{position:absolute;top:40px;width:13px;height:32px;background:#e8b88e;border-radius:5px}.arm.l{left:8px}.arm.r{right:8px}
+.leg{position:absolute;top:75px;width:16px;height:19px;background:#303b70;border-radius:4px}.leg.l{left:25px}.leg.r{left:47px}
+.avatar-copy{min-width:0;flex:1}.avatar-copy strong{display:block;font-size:16px}.avatar-copy p{margin:5px 0 10px;color:var(--muted);font-size:12px}
+.secondary{background:#2a2a48;color:white;border:1px solid #555576;border-radius:10px;padding:9px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{background:var(--panel);border:1px solid #34344e;border-radius:15px;overflow:hidden;min-width:0}
+.thumb{height:105px;display:flex;align-items:center;justify-content:center;font-size:39px;background:linear-gradient(135deg,#315b88,#6b4bb4)}
+.game:nth-child(2) .thumb{background:linear-gradient(135deg,#237b77,#b2a34a)}
+.game:nth-child(3) .thumb{background:linear-gradient(135deg,#8b4a65,#e28b54)}
+.game:nth-child(4) .thumb{background:linear-gradient(135deg,#355b3c,#8eaa55)}
+.game-info{padding:10px}.game-info strong{font-size:13px;display:block}.game-info span{font-size:11px;color:var(--muted);display:block;margin-top:5px}
+.coins{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid #34344e;border-radius:15px;padding:14px}
+.coins strong{font-size:15px}.coin{color:#ffd45c}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#19192bee;border-top:1px solid #373750;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.nav{border:0;background:transparent;color:#aaa9c4;font-size:11px;padding:6px 8px;min-width:54px}.nav b{display:block;font-size:19px;margin-bottom:3px}.nav.active{color:#b8a8ff}
+#notice{font-size:12px;color:#c6c3e5;text-align:center;margin:13px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{height:125px}.welcome h1{font-size:30px}}
 </style>
 </head>
 <body>
-<div id="game"></div>
-<div id="top"><div class="pill">◆ ROKIRO</div><div class="pill">Coins: <span id="coins">0</span></div></div>
-<div id="help">Explore the island • Collect glowing coins</div>
-<button id="shop">AVATAR SHOP</button>
-<div id="stick"><div id="nub"></div></div><button id="jump">JUMP</button>
-<div id="toast">Coin collected!</div>
-<div id="shopPanel"><h2>Avatar Shop</h2><p>Choose a demo avatar color</p><button data-color="0x9b72ff">PURPLE</button><button data-color="0xff5b85">PINK</button><button data-color="0x36c9b0">MINT</button><p><button id="closeShop">CLOSE</button></p><small>Demo customization — no Robux or real purchases.</small></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<header><div class="brand">ROKI<span>RO</span></div><button class="profile" type="button" id="profileBtn">👤 Guest</button></header>
+<main>
+<section class="welcome">
+<h1>Ready to play?</h1><p>Explore worlds, create your style, and have fun in ROKIRO.</p>
+<button class="primary" type="button" id="playBtn">▶ Explore games</button>
+</section>
+<div class="section-head"><h2>Your avatar</h2><span class="small">PLAYER</span></div>
+<section class="avatar-box">
+<div class="avatar" aria-label="Simple block character preview"><div class="head"></div><div class="hair"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+<div class="avatar-copy"><strong>My ROKIRO avatar</strong><p>Make a character that's all yours.</p><button class="secondary" type="button" id="customizeBtn">Customize avatar</button></div>
+</section>
+<div class="section-head"><h2>Popular games</h2><span class="small">DEMO WORLDS</span></div>
+<section class="grid" id="games">
+<article class="game"><div class="thumb">🏝️</div><div class="game-info"><strong>Island Adventure</strong><span>Explore • Adventure</span></div></article>
+<article class="game"><div class="thumb">🏙️</div><div class="game-info"><strong>City Life</strong><span>Roleplay • Social</span></div></article>
+<article class="game"><div class="thumb">🏁</div><div class="game-info"><strong>Speed Race</strong><span>Racing • Challenge</span></div></article>
+<article class="game"><div class="thumb">🌳</div><div class="game-info"><strong>Forest Quest</strong><span>Adventure • Explore</span></div></article>
+</section>
+<div class="section-head"><h2>Daily rewards</h2><span class="small">COME BACK DAILY</span></div>
+<section class="coins"><div><strong>🪙 <span class="coin">50 demo coins</span></strong><div class="small" style="margin-top:5px">Your starter balance</div></div><button class="secondary" type="button" id="rewardBtn">Claim reward</button></section>
+<div id="notice" aria-live="polite">Welcome to ROKIRO! These are demo features.</div>
+</main>
+<nav class="bottom" aria-label="Main navigation">
+<button class="nav active" type="button" data-tab="Home"><b>⌂</b>Home</button>
+<button class="nav" type="button" data-tab="Games"><b>🎮</b>Games</button>
+<button class="nav" type="button" data-tab="Avatar"><b>🧍</b>Avatar</button>
+<button class="nav" type="button" data-tab="Shop"><b>🛍️</b>Shop</button>
+<button class="nav" type="button" data-tab="Profile"><b>👤</b>Profile</button>
+</nav>
 <script>
-(()=> {
-const host=document.getElementById('game');
-if(!window.THREE){host.innerHTML='<div style="padding:30px">3D engine could not load. Connect to the internet and reopen ROKIRO.</div>';return;}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd8ff);scene.fog=new THREE.Fog(0x9bd8ff,28,85);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x6c805a,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-8,16,10);sun.castShadow=true;scene.add(sun);
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x55b96b));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const water=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x328dbd));water.rotation.x=-Math.PI/2;water.position.y=-.18;scene.add(water);
-const box=(w,h,d,c,x,y,z)=>{let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
-// colorful blocky island decorations
-for(let i=0;i<24;i++){let a=i*Math.PI*2/24,r=18+(i%3)*3,x=Math.cos(a)*r,z=Math.sin(a)*r;box(2,2+((i%4)*.7),2,[0x8c6b50,0x6a9b54,0x9873bd][i%3],x,1,z);box(2.5,.35,2.5,0x4d9d4e,x,2.2+((i%4)*.7),z);}
-for(let i=0;i<14;i++){let x=(Math.random()-.5)*34,z=(Math.random()-.5)*34;if(Math.hypot(x,z)<7)continue;let trunk=box(.45,2,.45,0x80512d,x,1,z);let top=new THREE.Mesh(new THREE.ConeGeometry(1.5,3,6),mat(0x228b55));top.position.set(x,3,z);top.castShadow=true;scene.add(top);}
-const avatar=new THREE.Group();scene.add(avatar);
-const body=box(1,1.2,.55,0x8f6bff,0,.95,0);body.position.set(0,.95,0);avatar.add(body);
-const head=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),mat(0xffd2a6));head.position.y=1.95;head.castShadow=true;avatar.add(head);
-const leg1=box(.38,.8,.4,0x34466f,-.27,.4,0),leg2=box(.38,.8,.4,0x34466f,.27,.4,0);avatar.add(leg1,leg2);
-const arm1=box(.3,.9,.35,0xffd2a6,-.68,1,0),arm2=box(.3,.9,.35,0xffd2a6,.68,1,0);avatar.add(arm1,arm2);
-avatar.position.set(0,0,0);
-let coins=0;const coinMeshes=[];
-for(let i=0;i<18;i++){let a=i*2.4,r=6+(i%5)*2;let c=new THREE.Mesh(new THREE.TorusGeometry(.42,.14,8,16),new THREE.MeshStandardMaterial({color:0xffd633,emissive:0x805000,metalness:.6}));c.position.set(Math.cos(a)*r,1.1,Math.sin(a)*r);c.rotation.x=Math.PI/2;scene.add(c);coinMeshes.push(c);}
-let moveX=0,moveY=0,velY=0,onGround=true;
-const stick=document.getElementById('stick'),nub=document.getElementById('nub');let active=false;
-function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=42;if(len>max){dx=dx/len*max;dy=dy/len*max;}moveX=dx/max;moveY=dy/max;nub.style.left=(34+dx)+'px';nub.style.top=(34+dy)+'px';}
-stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);setStick(e);});
-stick.addEventListener('pointermove',e=>{if(active)setStick(e);});
-function release(){active=false;moveX=moveY=0;nub.style.left='34px';nub.style.top='34px';}
-stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
-document.getElementById('jump').addEventListener('pointerdown',()=>{if(onGround){velY=7;onGround=false;}});
-function showToast(){let t=document.getElementById('toast');t.style.opacity=1;setTimeout(()=>t.style.opacity=0,900);}
-document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{body.material.color.set(parseInt(b.dataset.color));document.getElementById('shopPanel').style.display='none';});
-document.getElementById('shop').onclick=()=>document.getElementById('shopPanel').style.display='block';
-document.getElementById('closeShop').onclick=()=>document.getElementById('shopPanel').style.display='none';
-let last=performance.now();
-function loop(now){requestAnimationFrame(loop);let dt=Math.min((now-last)/1000,.04);last=now;
-let forward=new THREE.Vector3(-moveX,0,-moveY);if(forward.length()>1)forward.normalize();avatar.position.x+=forward.x*7*dt;avatar.position.z+=forward.z*7*dt;
-if(forward.length()>.05)avatar.rotation.y=Math.atan2(forward.x,forward.z);
-velY-=18*dt;avatar.position.y+=velY*dt;if(avatar.position.y<=0){avatar.position.y=0;velY=0;onGround=true;}
-coinMeshes.forEach((c,i)=>{c.rotation.z+=dt*1.8;c.position.y=1.1+Math.sin(now*.002+i)*.12;if(c.visible&&c.position.distanceTo(new THREE.Vector3(avatar.position.x,avatar.position.y+1,avatar.position.z))<1.35){c.visible=false;coins++;document.getElementById('coins').textContent=coins;showToast();}});
-camera.position.lerp(new THREE.Vector3(avatar.position.x,avatar.position.y+5,avatar.position.z+9),.08);camera.lookAt(avatar.position.x,avatar.position.y+1,avatar.position.z);
-renderer.render(scene,camera);}
-requestAnimationFrame(loop);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-})();
+const notice=document.getElementById('notice');
+function say(message){notice.textContent=message}
+document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('games').scrollIntoView({behavior:'smooth'});say('Choose a demo world to explore.')});
+document.getElementById('customizeBtn').addEventListener('click',()=>say('Avatar customization is coming next!'));
+document.getElementById('profileBtn').addEventListener('click',()=>say('Guest profile — account features are coming later.'));
+document.getElementById('rewardBtn').addEventListener('click',()=>say('Daily reward demo: 50 coins shown. Real saving and rewards are not connected yet.'));
+document.querySelectorAll('.nav').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));button.classList.add('active');const tab=button.dataset.tab;say(tab==='Home'?'You are on Home.':tab+' section is coming soon!');if(tab==='Games')document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
 </script>
-</body></html>
+</body>
+</html>
