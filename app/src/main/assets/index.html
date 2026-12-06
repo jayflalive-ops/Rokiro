@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROKIRO</title>
+<style>
+body{background:#101426;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#a78bfa;font-size:38px}
+.card{background:#202b45;padding:20px;border-radius:18px;margin:20px 0}
+button{background:#8b5cf6;color:white;border:0;padding:15px;border-radius:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>ROKIRO</h1>
+<p>Rewards & Avatar Shop</p>
+<div class="card">
+<h2>⭐ Demo Points</h2>
+<h1 id="points">0</h1>
+<button onclick="add()">Claim Daily Reward</button>
+</div>
+<div class="card">
+<h2>🛍️ Avatar Shop</h2>
+<p>🧢 Cool Cap</p>
+<p>👕 Street Shirt</p>
+<p>🕶️ Neon Shades</p>
+<p>👟 Speed Shoes</p>
+</div>
+<p>Demo points are not real Robux.</p>
+<script>
+let points=Number(localStorage.getItem('points')||0);
+document.getElementById('points').innerText=points;
+function add(){
+points+=10;
+localStorage.setItem('points',points);
+document.getElementById('points').innerText=points;
+}
+</script>
+</body>
+</html>
