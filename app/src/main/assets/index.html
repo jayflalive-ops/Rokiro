@@ -1,82 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ROKIRO</title>
 <style>
-:root{--bg:#10101d;--panel:#1b1b2e;--panel2:#252541;--purple:#7657ff;--text:#fff;--muted:#aaa9c4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#171729ee;backdrop-filter:blur(10px);border-bottom:1px solid #30304b;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:900;font-size:22px;letter-spacing:1.5px}.brand span{color:#a38fff}
-.profile{border:1px solid #454565;background:#252541;color:white;border-radius:22px;padding:9px 12px;font-size:13px}
-main{max-width:900px;margin:auto;padding:16px 14px 92px}
-.welcome{padding:19px;border-radius:19px;background:linear-gradient(125deg,#5434c8,#29205e 62%,#20203c);position:relative;overflow:hidden}
-.welcome:after{content:"";position:absolute;width:150px;height:150px;border:22px solid #ffffff18;border-radius:35px;right:-35px;top:-30px;transform:rotate(25deg)}
-.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{margin:0;color:#e0dcff;font-size:13px;max-width:240px;line-height:1.4}
-.primary{margin-top:15px;background:white;color:#332078;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;font-size:14px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.section-head h2{font-size:18px;margin:0}.small{color:#aaa9c4;font-size:12px}
-.avatar-box{display:flex;align-items:center;gap:15px;background:var(--panel);border:1px solid #34344e;border-radius:17px;padding:13px}
-.avatar{width:86px;height:95px;position:relative;flex:none}
-.head{position:absolute;top:4px;left:27px;width:34px;height:32px;background:#e8b88e;border-radius:8px}
-.hair{position:absolute;top:0;left:25px;width:38px;height:13px;background:#34231f;border-radius:9px 9px 2px 2px}
-.body{position:absolute;top:39px;left:23px;width:42px;height:34px;background:#7657ff;border-radius:6px}
-.arm{position:absolute;top:40px;width:13px;height:32px;background:#e8b88e;border-radius:5px}.arm.l{left:8px}.arm.r{right:8px}
-.leg{position:absolute;top:75px;width:16px;height:19px;background:#303b70;border-radius:4px}.leg.l{left:25px}.leg.r{left:47px}
-.avatar-copy{min-width:0;flex:1}.avatar-copy strong{display:block;font-size:16px}.avatar-copy p{margin:5px 0 10px;color:var(--muted);font-size:12px}
-.secondary{background:#2a2a48;color:white;border:1px solid #555576;border-radius:10px;padding:9px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.game{background:var(--panel);border:1px solid #34344e;border-radius:15px;overflow:hidden;min-width:0}
-.thumb{height:105px;display:flex;align-items:center;justify-content:center;font-size:39px;background:linear-gradient(135deg,#315b88,#6b4bb4)}
-.game:nth-child(2) .thumb{background:linear-gradient(135deg,#237b77,#b2a34a)}
-.game:nth-child(3) .thumb{background:linear-gradient(135deg,#8b4a65,#e28b54)}
-.game:nth-child(4) .thumb{background:linear-gradient(135deg,#355b3c,#8eaa55)}
-.game-info{padding:10px}.game-info strong{font-size:13px;display:block}.game-info span{font-size:11px;color:var(--muted);display:block;margin-top:5px}
-.coins{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid #34344e;border-radius:15px;padding:14px}
-.coins strong{font-size:15px}.coin{color:#ffd45c}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#19192bee;border-top:1px solid #373750;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
-.nav{border:0;background:transparent;color:#aaa9c4;font-size:11px;padding:6px 8px;min-width:54px}.nav b{display:block;font-size:19px;margin-bottom:3px}.nav.active{color:#b8a8ff}
-#notice{font-size:12px;color:#c6c3e5;text-align:center;margin:13px 0}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{height:125px}.welcome h1{font-size:30px}}
+:root{--bg:#111214;--bar:#191a1d;--card:#222428;--line:#303237;--txt:#f7f7f8;--muted:#a6a8ad;--accent:#8b70ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif}
+.top{position:sticky;top:0;z-index:10;background:#191a1df5;border-bottom:1px solid var(--line);padding:10px 14px}
+.toprow{display:flex;align-items:center;gap:12px}.logo{font-size:21px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:#a895ff}
+.search{height:38px;min-width:0;flex:1;border:1px solid #42444a;background:#292b30;color:white;border-radius:9px;padding:0 12px;font-size:14px;outline:none}.search::placeholder{color:#a6a8ad}
+.iconbtn{width:39px;height:39px;border:0;border-radius:50%;background:#2b2d32;color:white;font-size:18px}
+main{max-width:980px;margin:auto;padding:15px 13px 92px}
+h2{font-size:19px;margin:23px 1px 12px;letter-spacing:-.3px}
+.quick{display:flex;gap:10px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+.quickitem{flex:0 0 76px;text-align:center;color:#ddd;font-size:11px}.bubble{height:57px;width:57px;margin:0 auto 7px;border-radius:50%;background:#303239;border:2px solid #4a4d55;display:grid;place-items:center;font-size:25px}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,#30265d,#25243a 65%,#202126);border:1px solid #4a426d;border-radius:13px;padding:16px;margin-top:14px}
+.welcome strong{font-size:18px}.welcome p{margin:6px 0 0;color:#d0cbe7;font-size:12px;line-height:1.4}.play{border:0;border-radius:9px;padding:11px 14px;background:#fff;color:#17171b;font-weight:bold;white-space:nowrap}
+.rowhead{display:flex;justify-content:space-between;align-items:center}.see{color:#c0b5ff;font-size:12px;background:none;border:0;padding:8px}
+.horizontal{display:flex;gap:12px;overflow-x:auto;padding:1px 0 8px;scrollbar-width:none}.horizontal::-webkit-scrollbar{display:none}
+.game{flex:0 0 158px;min-width:0}.thumb{height:112px;border-radius:10px;display:grid;place-items:center;font-size:42px;position:relative;overflow:hidden;border:1px solid #ffffff18}
+.t1{background:linear-gradient(145deg,#4b8eb7,#4d4a91 60%,#252d56)}.t2{background:linear-gradient(145deg,#6dba8b,#236e6c 60%,#23454c)}.t3{background:linear-gradient(145deg,#e2a65d,#a84d5f 65%,#4b2949)}.t4{background:linear-gradient(145deg,#b8b6e6,#5d73a4 60%,#303a68)}.t5{background:linear-gradient(145deg,#8eaa5b,#376b4c 60%,#243b36)}
+.game strong{font-size:13px;display:block;margin:7px 1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:var(--muted);margin-left:1px}
+.feature{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:11px;margin-bottom:9px}
+.featureimg{width:82px;height:67px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#4e6488,#7957a5)}
+.featurecopy{min-width:0;flex:1}.featurecopy strong{font-size:14px}.featurecopy div{font-size:11px;color:var(--muted);margin-top:6px}
+.tag{font-size:10px;color:#c6baff;background:#39314f;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.profilecard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px}
+.avatar{width:52px;height:52px;border-radius:12px;background:#393b44;display:grid;place-items:center;font-size:30px}.profilecard strong{font-size:14px}.profilecard p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#1b1c20;border-top:1px solid #383a40;display:flex;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+.nav{flex:1;max-width:100px;border:0;background:transparent;color:#aeb0b6;font-size:10px;padding:5px 2px;min-height:48px}.nav .ico{font-size:20px;display:block;margin-bottom:3px}.nav.active{color:white}.nav.active .ico{color:#b8a6ff}
+#msg{color:#c8c1e8;text-align:center;font-size:11px;padding:12px 0}
+@media(min-width:650px){.game{flex-basis:190px}.thumb{height:130px}.welcome strong{font-size:22px}}
 </style>
 </head>
 <body>
-<header><div class="brand">ROKI<span>RO</span></div><button class="profile" type="button" id="profileBtn">👤 Guest</button></header>
+<header class="top"><div class="toprow">
+<div class="logo">ROKI<span>RO</span></div>
+<input class="search" id="search" type="search" placeholder="Search games and experiences" aria-label="Search games">
+<button class="iconbtn" id="inbox" aria-label="Notifications">♧</button>
+</div></header>
 <main>
-<section class="welcome">
-<h1>Ready to play?</h1><p>Explore worlds, create your style, and have fun in ROKIRO.</p>
-<button class="primary" type="button" id="playBtn">▶ Explore games</button>
-</section>
-<div class="section-head"><h2>Your avatar</h2><span class="small">PLAYER</span></div>
-<section class="avatar-box">
-<div class="avatar" aria-label="Simple block character preview"><div class="head"></div><div class="hair"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
-<div class="avatar-copy"><strong>My ROKIRO avatar</strong><p>Make a character that's all yours.</p><button class="secondary" type="button" id="customizeBtn">Customize avatar</button></div>
-</section>
-<div class="section-head"><h2>Popular games</h2><span class="small">DEMO WORLDS</span></div>
-<section class="grid" id="games">
-<article class="game"><div class="thumb">🏝️</div><div class="game-info"><strong>Island Adventure</strong><span>Explore • Adventure</span></div></article>
-<article class="game"><div class="thumb">🏙️</div><div class="game-info"><strong>City Life</strong><span>Roleplay • Social</span></div></article>
-<article class="game"><div class="thumb">🏁</div><div class="game-info"><strong>Speed Race</strong><span>Racing • Challenge</span></div></article>
-<article class="game"><div class="thumb">🌳</div><div class="game-info"><strong>Forest Quest</strong><span>Adventure • Explore</span></div></article>
-</section>
-<div class="section-head"><h2>Daily rewards</h2><span class="small">COME BACK DAILY</span></div>
-<section class="coins"><div><strong>🪙 <span class="coin">50 demo coins</span></strong><div class="small" style="margin-top:5px">Your starter balance</div></div><button class="secondary" type="button" id="rewardBtn">Claim reward</button></section>
-<div id="notice" aria-live="polite">Welcome to ROKIRO! These are demo features.</div>
+<div class="quick" aria-label="Shortcuts">
+<div class="quickitem"><div class="bubble">🧍</div>Avatar</div>
+<div class="quickitem"><div class="bubble">👥</div>Friends</div>
+<div class="quickitem"><div class="bubble">🎒</div>Inventory</div>
+<div class="quickitem"><div class="bubble">🛍️</div>Marketplace</div>
+<div class="quickitem"><div class="bubble">⭐</div>Favorites</div>
+</div>
+<section class="welcome"><div><strong>Welcome to ROKIRO</strong><p>Find your next adventure and explore worlds made for fun.</p></div><button class="play" id="explore">Explore</button></section>
+<div class="rowhead"><h2>Continue</h2><button class="see" data-message="Your recently played worlds will appear here.">See all ›</button></div>
+<div class="horizontal">
+<article class="game"><div class="thumb t1">🏝️</div><strong>Island Adventure</strong><div class="meta">🌐 Adventure</div></article>
+<article class="game"><div class="thumb t2">🏙️</div><strong>City Life</strong><div class="meta">🌐 Roleplay</div></article>
+<article class="game"><div class="thumb t3">🏎️</div><strong>Speed Race</strong><div class="meta">🌐 Racing</div></article>
+</div>
+<div class="rowhead"><h2>Recommended for you</h2><button class="see" data-message="More recommendations are coming soon.">See all ›</button></div>
+<div class="horizontal">
+<article class="game"><div class="thumb t4">🏰</div><strong>Castle Quest</strong><div class="meta">🌐 Adventure</div></article>
+<article class="game"><div class="thumb t5">🌲</div><strong>Forest Escape</strong><div class="meta">🌐 Obby</div></article>
+<article class="game"><div class="thumb t2">🏡</div><strong>Town Hangout</strong><div class="meta">🌐 Social</div></article>
+</div>
+<div class="rowhead"><h2>Discover experiences</h2><button class="see" data-message="The experience directory is a demo for now.">See all ›</button></div>
+<div class="feature"><div class="featureimg">🌋</div><div class="featurecopy"><strong>Volcano Survival</strong><div>Explore the island and survive the challenge.</div></div><span class="tag">NEW</span></div>
+<div class="feature"><div class="featureimg" style="background:linear-gradient(135deg,#b47b4e,#7b4b87)">🐾</div><div class="featurecopy"><strong>Pet World</strong><div>Meet cute companions in a colorful world.</div></div><span class="tag">HOT</span></div>
+<h2>Your profile</h2>
+<div class="profilecard"><div class="avatar">🙂</div><div><strong>Guest Player</strong><p>Your ROKIRO profile and friends will appear here.</p></div></div>
+<div id="msg" aria-live="polite">ROKIRO home • Demo experience cards</div>
 </main>
 <nav class="bottom" aria-label="Main navigation">
-<button class="nav active" type="button" data-tab="Home"><b>⌂</b>Home</button>
-<button class="nav" type="button" data-tab="Games"><b>🎮</b>Games</button>
-<button class="nav" type="button" data-tab="Avatar"><b>🧍</b>Avatar</button>
-<button class="nav" type="button" data-tab="Shop"><b>🛍️</b>Shop</button>
-<button class="nav" type="button" data-tab="Profile"><b>👤</b>Profile</button>
+<button class="nav active" data-tab="Home"><span class="ico">⌂</span>Home</button>
+<button class="nav" data-tab="Discover"><span class="ico">⌕</span>Discover</button>
+<button class="nav" data-tab="Avatar"><span class="ico">▣</span>Avatar</button>
+<button class="nav" data-tab="Friends"><span class="ico">♧</span>Friends</button>
+<button class="nav" data-tab="More"><span class="ico">•••</span>More</button>
 </nav>
 <script>
-const notice=document.getElementById('notice');
-function say(message){notice.textContent=message}
-document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('games').scrollIntoView({behavior:'smooth'});say('Choose a demo world to explore.')});
-document.getElementById('customizeBtn').addEventListener('click',()=>say('Avatar customization is coming next!'));
-document.getElementById('profileBtn').addEventListener('click',()=>say('Guest profile — account features are coming later.'));
-document.getElementById('rewardBtn').addEventListener('click',()=>say('Daily reward demo: 50 coins shown. Real saving and rewards are not connected yet.'));
-document.querySelectorAll('.nav').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));button.classList.add('active');const tab=button.dataset.tab;say(tab==='Home'?'You are on Home.':tab+' section is coming soon!');if(tab==='Games')document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
+const msg=document.getElementById('msg');
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');msg.textContent=b.dataset.tab==='Home'?'You are on Home.':b.dataset.tab+' is a preview section; this feature is not connected yet.';}));
+document.querySelectorAll('.see').forEach(b=>b.addEventListener('click',()=>msg.textContent=b.dataset.message));
+document.getElementById('explore').addEventListener('click',()=>{document.querySelector('.rowhead').scrollIntoView({behavior:'smooth'});msg.textContent='Choose an experience to explore.';});
+document.getElementById('inbox').addEventListener('click',()=>msg.textContent='Notifications are coming soon.');
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let count=0;document.querySelectorAll('.game').forEach(g=>{const match=g.textContent.toLowerCase().includes(q);g.style.display=match?'':'none';if(match)count++;});msg.textContent=q?count+' matching game card(s).':'ROKIRO home • Demo experience cards';});
 </script>
-</body>
-</html>
+</body></html>
