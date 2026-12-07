@@ -18,7 +18,7 @@ jobs:
 
       - uses: android-actions/setup-android@v4
       - name: Extract ROKIRO game
-        run: unzip -o ROKIRO_Game_Android_GitHub_Project.zip -d .
+        run: unzip -o ROKIRO_Game_Android_GitHub_Project-1.zip -d .
       - name: Install Android SDK
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
