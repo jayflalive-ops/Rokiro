@@ -17,7 +17,8 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
-
+      - name: Extract ROKIRO game
+        run: unzip -o ROKIRO_Game_Android_GitHub_Project.zip -d .
       - name: Install Android SDK
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
