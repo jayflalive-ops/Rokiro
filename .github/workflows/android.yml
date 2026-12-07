@@ -16,7 +16,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - name: Extract ROKIRO game
         run: unzip -o ROKIRO_Game_Android_GitHub_Project.zip -d .
       - name: Install Android SDK
